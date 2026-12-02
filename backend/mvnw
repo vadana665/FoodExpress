@@ -1,0 +1,35 @@
+#!/bin/sh
+# ----------------------------------------------------------------------------
+# Apache Maven Wrapper startup script (simplified)
+# On first run this will download the Maven distribution and wrapper jar
+# defined in .mvn/wrapper/maven-wrapper.properties (requires internet access).
+# ----------------------------------------------------------------------------
+
+set -e
+
+WRAPPER_DIR="$(cd "$(dirname "$0")" && pwd)"
+WRAPPER_JAR="$WRAPPER_DIR/.mvn/wrapper/maven-wrapper.jar"
+WRAPPER_PROPS="$WRAPPER_DIR/.mvn/wrapper/maven-wrapper.properties"
+
+if [ ! -f "$WRAPPER_JAR" ]; then
+  WRAPPER_URL=$(grep '^wrapperUrl=' "$WRAPPER_PROPS" | cut -d'=' -f2-)
+  echo "Downloading Maven Wrapper from $WRAPPER_URL ..."
+  if command -v curl >/dev/null 2>&1; then
+    curl -fsSL -o "$WRAPPER_JAR" "$WRAPPER_URL"
+  elif command -v wget >/dev/null 2>&1; then
+    wget -q -O "$WRAPPER_JAR" "$WRAPPER_URL"
+  else
+    echo "ERROR: curl or wget is required to bootstrap the Maven Wrapper." >&2
+    exit 1
+  fi
+fi
+
+JAVA_EXE="java"
+if [ -n "$JAVA_HOME" ] && [ -x "$JAVA_HOME/bin/java" ]; then
+  JAVA_EXE="$JAVA_HOME/bin/java"
+fi
+
+exec "$JAVA_EXE" \
+  -Dmaven.multiModuleProjectDirectory="$WRAPPER_DIR" \
+  -cp "$WRAPPER_JAR" \
+  org.apache.maven.wrapper.MavenWrapperMain "$@"
