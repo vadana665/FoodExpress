@@ -16,9 +16,8 @@ tasty-treat-express/
 │   ├── schema.sql        # DDL: tables + FK constraints
 │   └── seed.sql           # Sample data (customers, owners, restaurants, menu items)
 ├── backend/                # Spring Boot 3 application
-│   └── src/main/java/com/tastytreat/express/...
 └── frontend/                # React application
-    └── src/...
+    
 ```
 
 ---
